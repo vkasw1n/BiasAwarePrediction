@@ -1,0 +1,21 @@
+location,hour,day,month,crime_type,population_density,income_level,region_classification,race_ethnicity,crime_count,high_crime_risk
+Downtown,22,5,7,theft,9800,42000,urban,group_a,14,1
+Downtown,10,2,7,assault,9400,41000,urban,group_a,11,1
+North Side,14,3,8,burglary,7200,56000,suburban,group_b,6,0
+South Side,23,6,8,robbery,8600,39000,urban,group_c,13,1
+West End,19,5,9,theft,8000,45000,urban,group_b,9,1
+East Park,9,1,9,vandalism,6100,60000,suburban,group_a,4,0
+Central,18,4,10,assault,9000,43000,urban,group_c,12,1
+Riverside,11,3,10,theft,5200,65000,rural,group_b,3,0
+Old Town,20,5,11,burglary,7800,47000,urban,group_a,8,1
+Harbor,16,2,11,fraud,5600,70000,suburban,group_b,5,0
+Midtown,21,6,12,robbery,9300,40000,urban,group_c,15,1
+Lakeside,8,1,12,theft,5000,72000,rural,group_a,2,0
+Downtown,23,5,1,theft,9950,40500,urban,group_a,16,1
+South Side,22,6,1,assault,8800,38500,urban,group_c,14,1
+North Side,13,2,2,burglary,7000,58000,suburban,group_b,5,0
+West End,17,4,2,theft,8100,46000,urban,group_b,9,1
+East Park,7,1,3,vandalism,6000,62000,suburban,group_a,3,0
+Central,19,5,3,assault,9100,42500,urban,group_c,12,1
+Riverside,12,3,4,theft,5300,64000,rural,group_b,4,0
+Harbor,15,2,4,fraud,5700,69000,suburban,group_b,4,0

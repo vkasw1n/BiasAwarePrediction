@@ -1,0 +1,88 @@
+%%{init: {'flowchart': {'curve': 'linear', 'nodeSpacing': 45, 'rankSpacing': 60}} }%%
+flowchart LR
+
+  classDef portal fill:#eef5ff,stroke:#2a5ea8,stroke-width:1.4px,color:#0d2f5e;
+  classDef api fill:#ecfff1,stroke:#2a8b4f,stroke-width:1.4px,color:#124527;
+  classDef core fill:#fff6e8,stroke:#ba7a10,stroke-width:1.4px,color:#5d3a06;
+  classDef xai fill:#f5eeff,stroke:#7247b8,stroke-width:1.4px,color:#301658;
+  classDef infra fill:#f7f7f7,stroke:#666,stroke-width:1.2px,color:#222;
+  classDef store fill:#fff1f1,stroke:#bf4a4a,stroke-width:1.4px,color:#5c1717;
+
+  U[USER\nTrain + Predict]:::infra
+
+  subgraph UI[UI PORTAL - React]
+    UI1[APP SHELL\nRouting + Controls]:::portal
+    UI2[DASHBOARD\nBest model + quick metrics]:::portal
+    UI3[PREDICTION SCREEN\nInput form + explanation]:::portal
+    UI4[METRICS SCREEN\nModel comparison chart]:::portal
+  end
+
+  subgraph GATEWAY[BACKEND GATEWAY - Flask app.py]
+    AP1[REQUEST VALIDATION\nPayload + type cast]:::api
+    AP2[ENDPOINT TRAIN\nPOST /train]:::api
+    AP3[ENDPOINT OPTIONS\nGET /predict/options]:::api
+    AP4[ENDPOINT PREDICT\nGET or POST /predict]:::api
+    AP5[RUNTIME STATE\nactive data_path\nresolved target_column]:::api
+  end
+
+  subgraph MLCORE[ML ENGINE - model.py]
+    M1[DATA PREP\nNormalize + required columns\nTarget inference]:::core
+    M2[FEATURE STAGE\nCardinality compression\nCat or Num split]:::core
+    M3[PREPROCESS PIPELINE\nImputer + OHE + Scaler]:::core
+    M4[MODEL TRAINER\nLogReg + RandomForest\nOptional XGBoost]:::core
+    M5[MODEL SELECTOR\nBest model by F1]:::core
+    M6[MODEL ARTIFACTS\nMetrics + model + test frame]:::core
+  end
+
+  subgraph XAICORE[EXPLAINABILITY ENGINE - explain.py]
+    X1[GLOBAL EXPLAINER\nFeature importance or SHAP]:::xai
+    X2[LOCAL EXPLAINER\nLIME or linear fallback]:::xai
+    X3[HUMAN MAPPER\ncat__/num__ to source columns]:::xai
+    X4[INPUT AGGREGATOR\nPer-field score and effect]:::xai
+  end
+
+  subgraph DATAINFRA[DATA and CONFIG]
+    D1[(US_Crime_DataSet.csv)]:::store
+    D2[(crime.csv alias)]:::store
+    D3[ENV FLAG\nENABLE_HEAVY_MODELS]:::infra
+  end
+
+  %% Main interaction
+  U --> UI1
+  UI1 --> UI2
+  UI1 --> UI3
+  UI1 --> UI4
+
+  %% UI to API gateway
+  UI1 --> AP1
+  UI3 --> AP1
+  AP1 --> AP2
+  AP1 --> AP3
+  AP1 --> AP4
+  AP1 --> AP5
+
+  %% Train flow
+  AP2 --> M1 --> M2 --> M3 --> M4 --> M5 --> M6
+  AP2 --> X1
+  M6 --> AP2
+  X1 --> AP2
+  AP2 --> UI2
+  AP2 --> UI4
+
+  %% Prediction flow
+  AP4 --> M6
+  AP4 --> X2 --> X3 --> X4
+  X4 --> AP4
+  AP4 --> UI3
+
+  %% Options flow
+  AP3 --> UI3
+
+  %% Data/config feed
+  D1 --> AP2
+  D1 --> AP3
+  D2 --> AP2
+  D2 --> AP3
+  D3 --> M4
+
+  class UI,GATEWAY,MLCORE,XAICORE,DATAINFRA infra;
